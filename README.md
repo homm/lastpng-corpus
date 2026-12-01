@@ -63,7 +63,9 @@ The four Leptonica Dreyfus images show the same printed content as 1-bit graysca
 
 ## Sources and licenses
 
-Each line in [manifest.jsonl](manifest.jsonl) gives the original filename, download URL, upstream credit, license statement, byte length and SHA-256. GitHub URLs pin the repository revision. For BBBC038v1, use the ZIP URL and the exact archive_member path. Upstream notices and credit lists are in [notices](notices/).
+Each line in [main.jsonl](main.jsonl) gives the original filename, download URL, upstream credit, license statement, byte length and SHA-256. GitHub URLs pin the repository revision. For BBBC038v1, use the ZIP URL and the exact archive_member path. Upstream notices and credit lists are in [notices](notices/).
+
+[subset.jsonl](subset.jsonl) contains 408 full records from `main.jsonl`, retaining the frozen research sample order. It is stratified by the eight content categories and source PNG size bins, and covers 71,957,612 source bytes. Both manifests refer to the same PNG paths; images are not copied. PGO trains on this subset at all six compression levels. The other 3,671 paths are available for independent performance evaluation.
 
 | Material | Source |
 |---|---|
@@ -88,7 +90,7 @@ To verify the current copy, run this from the corpus directory with Python 3.
 ```python
 from pathlib import Path
 import hashlib, json
-rows = [json.loads(line) for line in Path("manifest.jsonl").read_text().splitlines()]
+rows = [json.loads(line) for line in Path("main.jsonl").read_text().splitlines()]
 assert {Path(r["path"]) for r in rows} == set(Path(".").rglob("*.png"))
 assert len({r["sha256"] for r in rows}) == len(rows)
 assert sum(r["size"] for r in rows) == 1_000_000_000
