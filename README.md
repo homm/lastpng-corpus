@@ -65,7 +65,7 @@ The four Leptonica Dreyfus images show the same printed content as 1-bit graysca
 
 Each line in [main.jsonl](main.jsonl) gives the original filename, download URL, upstream credit, license statement, byte length and SHA-256. GitHub URLs pin the repository revision. For BBBC038v1, use the ZIP URL and the exact archive_member path. Upstream notices and credit lists are in [notices](notices/).
 
-[subset.jsonl](subset.jsonl) contains 408 full records from `main.jsonl`, retaining the frozen research sample order. It is stratified by the eight content categories and source PNG size bins, and covers 71,957,612 source bytes. Both manifests refer to the same PNG paths; images are not copied. PGO trains on this subset at all six compression levels. The other 3,671 paths are available for independent performance evaluation.
+[subset.jsonl](subset.jsonl) contains 408 full records from `main.jsonl` covering 93,327,013 source bytes. The original sample was stratified by eight content categories and source PNG size bins. To represent large, hard-to-compress images, record 110 now uses `art/b5fa0a3823c7-00002517.png` in place of `art/6f6feb385cd6-big_buck_bunny_07891.png`. All other records retain their order. Both manifests refer to the same PNG paths. PGO uses this subset at all six compression levels. When evaluating older PGO builds, account for the previous training membership.
 
 | Material | Source |
 |---|---|
